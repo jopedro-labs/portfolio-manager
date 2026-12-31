@@ -1,0 +1,14 @@
+[Unit]
+Description=Finances Manager - Local Snapshot & Report Pipeline
+After=network-online.target
+Wants=network-online.target
+OnSuccess=the-oracle-ingestion.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/repos/finances-manager
+EnvironmentFile=-%h/.config/credentials/google/gdrive.env
+ExecStart=%h/dev/repos/finances-manager/.venv/bin/python3 scripts/run_local_pipeline.py
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=finances-manager-pipeline

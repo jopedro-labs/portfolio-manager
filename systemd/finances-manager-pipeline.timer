@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule Finances Manager Snapshot & Report Pipeline (Tue/Fri)
+
+[Timer]
+OnCalendar=Tue,Fri *-*-* 22:00:00
+RandomizedDelaySec=60
+Persistent=true
+Unit=finances-manager-pipeline.service
+
+[Install]
+WantedBy=timers.target

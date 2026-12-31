@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.Python
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+.venv/
+env/
+venv/
+.env*
+!.env.example
+
+# Testing & Analysis
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# IDEs & OS
+.idea/
+.vscode/
+.cursor/
+.continue/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Project Specific — Confidential runtime & personal assets (Never commit)
+input/
+secrets/
+reports/
+snapshots/
+logs/
+*.log
+audit-report.json
+audit-report.md
+audit-report*.json
+audit-report*.md
+core-services/
+finances-services/
+the-sentinel/
+*.pem
+*.key
+*.p12
+*.png
+*.jpg
+*.jpeg
+!tests/fixtures/**
+
+# Data & Databases — Sovereign financial data & SQLite artifacts
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+data/.temp_snapshot.json
+data/*.json

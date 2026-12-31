@@ -1,0 +1,112 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-manager"
+version = "0.1.0"
+description = "Portfolio manager — AI-driven analysis via Gemini engine."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "jopedro-labs" }]
+requires-python = ">=3.14"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+dependencies = [
+    "core-services[gdrive]>=0.1.0",
+    "fastparquet>=2024.2.0",
+    "finances-services>=0.1.0",
+    "google-genai>=0.1.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "yfinance>=0.2.30",
+]
+
+[project.urls]
+Homepage = "https://github.com/jopedro-labs/portfolio-manager"
+Repository = "https://github.com/jopedro-labs/portfolio-manager"
+Issues = "https://github.com/jopedro-labs/portfolio-manager/issues"
+
+[project.optional-dependencies]
+dev = [
+    "bandit>=1.8.0",
+    "mypy>=1.14.0",
+    "pip-audit>=2.7.3",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+]
+sentinel = [
+    "the-sentinel>=0.1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "infra*", "scripts*"]
+exclude = ["data*", "input*", "secrets*", ".gemini*", ".claude*"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["core", "infra", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # Ruff-specific rules
+    "S",   # flake8-bandit
+    "ANN", # flake8-annotations
+]
+ignore = [
+    "BLE001", # broad Exception catch is intentional in CLI entry-points
+    "E501",   # line length — long log/error strings are left as-is intentionally
+    "ANN401", # dynamically typed expressions (Any) are allowed where needed
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/**" = [
+    "S404", # subprocess import in local CLI orchestration scripts
+    "S603", # subprocess call without shell=True is intentional
+    "S607", # partial executable paths in local scripts
+]
+"tests/**/*.py" = ["S101", "S108", "S607", "ANN"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+show_error_codes = true
+ignore_missing_imports = true
+explicit_package_bases = true
+exclude = ["^core-services", "^finances-services", "^the-sentinel"]
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests", "core-services", "finances-services", "the-sentinel"]
+skips = ["B404", "B603", "B607"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers"
