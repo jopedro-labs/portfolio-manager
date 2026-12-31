@@ -28,7 +28,7 @@ help:
 	@echo "  make test             - Run pytest test suite"
 	@echo "  make check            - Run lint, typecheck, and test"
 	@echo "  make audit            - Run the-sentinel in audit mode against current repo"
-	@echo "  make audit-with-report- Run audit and write JSON + Markdown reports"
+	@echo "  make audit-with-report - Run audit and write JSON + Markdown reports"
 	@echo "  make migrate          - Reconcile portfolio seed JSON into SQLite database"
 	@echo "  make snapshot         - Pull DB, JSONs & screenshot from GDrive, save snapshot & push DB"
 	@echo "  make analysis         - Run portfolio and asset performance analysis (cached fundamentals)"
@@ -46,20 +46,23 @@ help:
 	@echo "  make clean            - Remove generated files, caches, and build artifacts"
 	@echo "  make clean-venv       - Remove .venv directory"
 
-venv:
+$(VENV)/bin/activate:
 	python3 -m venv $(VENV)
+	$(PIP) install --upgrade pip setuptools wheel
 
-install:
-	$(PIP) install --upgrade pip
+venv: $(VENV)/bin/activate
+
+install: venv
+	$(PIP) install --upgrade pip setuptools wheel
 	@if [ -d "core-services" ]; then \
-		$(PIP) install -e "./core-services[gdrive]"; \
+		$(PIP) install --no-build-isolation -e "./core-services[gdrive]"; \
 	elif [ -d "../core-services" ]; then \
-		$(PIP) install -e "../core-services[gdrive]"; \
+		$(PIP) install --no-build-isolation -e "../core-services[gdrive]"; \
 	fi
 	@if [ -d "finances-services" ]; then \
-		$(PIP) install -e "./finances-services"; \
+		$(PIP) install --no-build-isolation -e "./finances-services"; \
 	elif [ -d "../finances-services" ]; then \
-		$(PIP) install -e "../finances-services"; \
+		$(PIP) install --no-build-isolation -e "../finances-services"; \
 	fi
 	@if [ -d "the-sentinel" ]; then \
 		$(PIP) install --no-build-isolation -e "./the-sentinel"; \
