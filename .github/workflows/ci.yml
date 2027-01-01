@@ -4,7 +4,7 @@ permissions: {}
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
 
@@ -48,22 +48,10 @@ jobs:
       - name: Install dependencies & package
         run: |
           python -m pip install --upgrade pip "setuptools>=84.1.0"
-          if [ -d "core-services" ]; then
-            pip install -e "./core-services[gdrive]"
-          elif [ -d "../core-services" ]; then
-            pip install -e "../core-services[gdrive]"
-          fi
-          if [ -d "finances-services" ]; then
-            pip install -e "./finances-services"
-          elif [ -d "../finances-services" ]; then
-            pip install -e "../finances-services"
-          fi
-          if [ -d "the-sentinel" ]; then
-            pip install --no-build-isolation -e "./the-sentinel"
-          elif [ -d "../the-sentinel" ]; then
-            pip install --no-build-isolation -e "../the-sentinel"
-          fi
-          pip install -e ".[dev]"
+          pip install --no-build-isolation -e "./core-services[gdrive]"
+          pip install --no-build-isolation -e "./finances-services"
+          pip install --no-build-isolation -e "./the-sentinel"
+          pip install --no-build-isolation -e ".[dev]"
 
       - name: Lint with ruff
         run: |
@@ -103,8 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          URL="https://github.com/gitleaks/gitleaks/releases/download"
-          URL="${URL}/v${GITLEAKS_VERSION}/${ARCHIVE}"
+          URL="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${ARCHIVE}"
           curl -fsSL "${URL}" -o "/tmp/${ARCHIVE}"
           echo "${GITLEAKS_SHA256}  /tmp/${ARCHIVE}" | sha256sum --check -
           tar -xzf "/tmp/${ARCHIVE}" -C /tmp gitleaks
